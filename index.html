@@ -50,7 +50,8 @@ nav .links a{color:var(--teal-ink);text-decoration:none;font-size:15px;padding:8
 nav .links a:hover{color:var(--rust)}
 
 /* hero */
-.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:3px double var(--line)}
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding-bottom:calc(clamp(40px,6vw,88px) + 14px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 7 q9 -8 18 0 t18 0' fill='none' stroke='%23a88a4a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/36px 14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(44px,7vw,80px);font-weight:600;letter-spacing:-.01em}
 .hero h1 .dot{color:var(--rust)}
@@ -105,7 +106,7 @@ nav .links a:hover{color:var(--rust)}
 .cv .list{gap:14px;margin-top:14px}
 
 /* footer */
-footer{background:var(--paper);color:var(--ink);border-top:3px double var(--line)}
+footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 footer a{color:var(--ink)}
 footer small{opacity:.7;font-size:14px}
@@ -211,7 +212,7 @@ nav .links a{font-size:14px}}
     </div>
     <div class="prose">
       <h2>About</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
       <p class="lede">I am an advocate enrolled since 2022, practising before the Supreme Court of India, the High Court of Delhi and the District Courts of Delhi.</p>
       <p>My practice covers civil, criminal, matrimonial, property and service matters, with a lot of partition suits, family settlements, domestic violence cases and criminal defence. I also appear before consumer commissions, the Debt Recovery Tribunal and the Central Administrative Tribunal.</p>
       <p>My research began with my LL.M. dissertation at the Indian Law Institute, on how smart devices quietly collect children's voices and habits. It has since grown into work on consent, generative AI and mental privacy under Indian law. I taught Jurisprudence, CPC, Limitation, Professional Ethics and Drafting as Guest Faculty at Law Centre-II, University of Delhi.</p>
@@ -232,7 +233,7 @@ nav .links a{font-size:14px}}
     </div>
     <div class="prose">
       <h2>Unreported</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
       <p class="lede">Judgments that never make the law reports are called unreported. These are my papers and op-eds that never made a journal or a newspaper.</p>
       <p>Some were too long, some came a week too late, and a few said things an editor didn't want to print. I still think they are worth reading.</p>
 
@@ -260,7 +261,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">the ones that made it</span></div>
     <div class="prose">
       <h2>Published writing</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
       <ul class="list">
         <li><span class="yr">Oct 2026</span><span class="what">Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?<span class="where">LiveLaw</span></span></li>
         <li><span class="yr">Nov 2023</span><span class="what">Reviewing anti-defection law, whip and inner party democracy (with Arun Kumar Rajora)<span class="where">International Journal of Research in Social Sciences, Vol. 13, Issue 11, pp. 123 to 140</span></span></li>
@@ -277,7 +278,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">out loud</span></div>
     <div class="prose">
       <h2>Talks and teaching</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
       <ul class="list">
         <li><span class="yr">Nov 2026</span><span class="what">Invited guest lecture on the Digital Personal Data Protection Act<span class="where">Metalegal Advocates (online)</span></span></li>
         <li><span class="yr">Oct 2026</span><span class="what">Should Have Blocked the Crawler? Opt-out reasoning, generative AI and the inversion of consent in Indian privacy law<span class="where">8th Research Colloquium and Annual Research Scholars' Day, Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur</span></span></li>
@@ -292,7 +293,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">the formal bit</span></div>
     <div class="prose">
       <h2>CV</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
       <div class="cv">
         <div>
           <h3>Education</h3>
