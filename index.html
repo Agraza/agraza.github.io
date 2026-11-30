@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agraza</title>
+<meta name="description" content="Agraza, advocate and researcher in Delhi. Writing on data privacy, criminal procedure and the constitution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: formal chambers stationery, with a few pencilled notes in the margin
+IDEA: a case file with marginalia; handwritten notes, pencil underlines and doodles beside formal text
+PICTURE: a drawn desk scene, open notebook, fountain pen, a stamped file marked Unreported
+COLOUR and TYPE: warm white, black ink, oxblood accent, muted gold rules; Fraunces serif, Source Serif body, Caveat for sparing asides
+LAYOUT: letterhead-style hero with a line drawing, then ruled bands with a margin column
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfcf9,#161515);
+--paper:light-dark(#f6f3ec,#1e1d1c);
+--ink:light-dark(#1b1b1b,#ece8e0);
+--soft:light-dark(#5e5b56,#aaa59c);
+--teal:var(--bg);
+--teal-ink:var(--ink);
+--mustard:light-dark(#a88a4a,#c9a961);
+--rust:light-dark(#7a2430,#d9838d);
+--line:light-dark(#ddd6c8,#34312d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--mustard);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 0;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:21px;line-height:1.25}
+.hand{font-family:Caveat,cursive;font-weight:500;color:var(--soft);font-size:21px;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-decoration:none;color:var(--teal-ink);margin-right:auto}
+.logo span{color:var(--rust)}
+nav .links{display:flex;gap:4px 16px;flex-wrap:wrap}
+nav .links a{color:var(--teal-ink);text-decoration:none;font-size:15px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav .links a:hover{color:var(--rust)}
+
+/* hero */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:3px double var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:600;letter-spacing:-.01em}
+.hero h1 .dot{color:var(--rust)}
+.hero .role{font-size:19px;margin:18px 0 8px;max-width:34em;opacity:.92}
+.hero .hand{font-size:23px;margin:10px 0 26px;transform:rotate(-1deg);display:inline-block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:3px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid var(--rust)}
+.btn.fill{background:var(--rust);color:#fdfcf9}
+.btn.fill:hover{opacity:.9;color:#fdfcf9}
+.btn.ghost{color:var(--rust)}
+.btn.ghost:hover{background:var(--paper);color:var(--rust)}
+.scene{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){
+.scene .steam{animation:float 4s ease-in-out infinite}
+.scene .star{animation:twinkle 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.scene .star.b{animation-delay:1.2s}.scene .star.c{animation-delay:2.1s}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes twinkle{50%{transform:scale(.6) rotate(20deg);opacity:.5}}}
+
+/* margin layout */
+.sheet{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.margin{padding-top:6px}
+.margin .hand{transform:rotate(-3deg);display:block}
+.margin svg{display:block;margin-top:10px}
+.lede{font-size:20px;max-width:38em}
+.prose p{max-width:40em}
+.squig{display:block;width:150px;height:14px;margin:12px 0 26px}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px;position:relative}
+.card p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.card .tape{display:none}
+.card{border-top:3px solid var(--rust)}
+
+/* unreported */
+.unrep{background:var(--paper);border-block:1px solid var(--line)}
+.file{border:1px solid var(--line);border-radius:4px;padding:clamp(22px,4vw,40px);margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.stamp{font-family:Fraunces,serif;font-weight:600;letter-spacing:.04em;color:var(--rust);border:2px double var(--rust);border-radius:3px;padding:6px 14px;transform:rotate(-5deg);font-size:20px;opacity:.85;white-space:nowrap}
+.entries{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.entries li{border-bottom:1px solid var(--line);padding-bottom:14px}
+.entries .meta{font-size:14px;color:var(--soft)}
+
+/* lists */
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:20px}
+.list li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:18px;align-items:baseline}
+.list .yr{font-family:Fraunces,serif;font-weight:600;color:var(--rust);font-size:17px;white-space:nowrap}
+.list .what{font-size:17px}
+.list .where{color:var(--soft);font-size:15.5px;display:block}
+
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);margin-top:26px}
+.cv h3{margin-bottom:6px}
+.cv .list{gap:14px;margin-top:14px}
+
+/* footer */
+footer{background:var(--paper);color:var(--ink);border-top:3px double var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+footer a{color:var(--ink)}
+footer small{opacity:.7;font-size:14px}
+
+@media (max-width:760px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.scene{max-width:440px;margin:0 auto}
+.sheet{grid-template-columns:minmax(0,1fr)}
+.margin{display:flex;align-items:center;gap:14px}
+.margin svg{margin:0}
+footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+.list li{grid-template-columns:minmax(0,1fr);gap:2px}
+.file{grid-template-columns:minmax(0,1fr)}
+.stamp{justify-self:start}
+nav .links a{font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Agraza<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#unreported">Unreported</a>
+      <a href="#writing">Writing</a>
+      <a href="#talks">Talks</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Agraza<span class="dot">.</span></h1>
+      <p class="role">Advocate in Delhi. Writing on data privacy, criminal procedure and the constitution.</p>
+      <span class="hand">footnotes included</span>
+      <div class="btns">
+        <a class="btn fill" href="#unreported">Read the unreported</a>
+        <a class="btn ghost" href="#about">About</a>
+      </div>
+    </div>
+
+    <svg class="scene" viewBox="0 0 480 400" role="img" aria-label="Line drawing of a shelf of bound law reports, with a brief tied in red tape marked Unreported leaning beside them">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 300 H450"/><path d="M30 306 H450" stroke-width="1" opacity=".5"/>
+        <path d="M44 306 v22 M436 306 v22" stroke-width="1.5"/>
+          <rect x="70" y="104" width="44" height="196" rx="2"/>
+          <path d="M70 126 h44 M70 132 h44 M70 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="79" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="92" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">SCC</text>
+          <rect x="118" y="118" width="44" height="182" rx="2"/>
+          <path d="M118 140 h44 M118 146 h44 M118 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="127" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="140" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">AIR</text>
+          <rect x="166" y="104" width="44" height="196" rx="2"/>
+          <path d="M166 126 h44 M166 132 h44 M166 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="175" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="188" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">DLT</text>
+          <rect x="214" y="118" width="44" height="182" rx="2"/>
+          <path d="M214 140 h44 M214 146 h44 M214 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="223" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="236" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">SCR</text>
+          <rect x="262" y="104" width="44" height="196" rx="2"/>
+          <path d="M262 126 h44 M262 132 h44 M262 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="271" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="284" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">CrLJ</text>
+          <rect x="310" y="118" width="44" height="182" rx="2"/>
+          <path d="M310 140 h44 M310 146 h44 M310 270 h44" stroke-width="1" opacity=".6"/>
+          <rect x="319" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
+          <text x="332" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">ILR</text>
+        <g transform="rotate(14 400 300)">
+          <rect x="366" y="132" width="66" height="168" rx="2"/>
+          <path d="M372 132 v168" stroke-width="1" opacity=".5"/>
+          <path d="M366 168 h66 M366 174 h66" stroke="#7a2430" stroke-width="2.4"/>
+          <path d="M399 171 q-16 -16 -22 -2 q8 10 22 2 q16 -16 22 -2 q-8 10 -22 2" stroke="#7a2430" stroke-width="2"/>
+          <path d="M399 171 l-10 22 M399 171 l8 24" stroke="#7a2430" stroke-width="2"/>
+          <rect x="370" y="212" width="58" height="26" rx="1" stroke="#7a2430" stroke-width="1.4"/>
+        </g>
+        <g transform="rotate(14 400 300)"><text x="399" y="228.5" text-anchor="middle" font-family="Fraunces, serif" font-size="8" font-weight="600" textLength="48" lengthAdjust="spacingAndGlyphs" fill="#7a2430" stroke="none">UNREPORTED</text></g>
+        <g stroke="#a88a4a" stroke-width="1.6">
+          <path d="M240 30 v44 M222 74 h36 M212 40 h56"/>
+          <path d="M212 40 l-10 20 h20 z M268 40 l-10 20 h20 z"/>
+          <circle cx="240" cy="28" r="3.5"/>
+        </g>
+        <text x="96" y="352" font-family="Caveat, cursive" font-size="20" fill="#7a2430" stroke="none">reported, and one that wasn't</text>
+        <path d="M330 344 q22 -6 40 -26 m0 0 l-10 2 m10 -2 l-2 10" stroke="#7a2430" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+<section class="band" id="about">
+  <div class="wrap sheet">
+    <div class="margin">
+      <span class="hand">the short version</span>
+      <svg width="70" height="40" viewBox="0 0 70 40" aria-hidden="true"><path d="M4 8 q30 -6 50 18 l-10 -2 m10 2 l-2 -10" fill="none" stroke="#7a2430" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="prose">
+      <h2>About</h2>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <p class="lede">I am an advocate enrolled since 2022, practising before the Supreme Court of India, the High Court of Delhi and the District Courts of Delhi.</p>
+      <p>My practice covers civil, criminal, matrimonial, property and service matters, with a lot of partition suits, family settlements, domestic violence cases and criminal defence. I also appear before consumer commissions, the Debt Recovery Tribunal and the Central Administrative Tribunal.</p>
+      <p>My research began with my LL.M. dissertation at the Indian Law Institute, on how smart devices quietly collect children's voices and habits. It has since grown into work on consent, generative AI and mental privacy under Indian law. I taught Jurisprudence, CPC, Limitation, Professional Ethics and Drafting as Guest Faculty at Law Centre-II, University of Delhi.</p>
+      <div class="cols">
+        <div class="card"><span class="tape"></span><h3>Data privacy</h3><p>The DPDP Act, children's data, consent and what AI training does to it.</p></div>
+        <div class="card"><span class="tape"></span><h3>Criminal procedure</h3><p>Detention, arrest, Article 22 and the gaps between them.</p></div>
+        <div class="card"><span class="tape"></span><h3>Property and family</h3><p>Partition, relinquishment and the paperwork families fight over.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band unrep" id="unreported">
+  <div class="wrap sheet">
+    <div class="margin">
+      <span class="hand">a second life for good drafts</span>
+      <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 l7 16 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z" fill="none" stroke="#a88a4a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="prose">
+      <h2>Unreported</h2>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <p class="lede">Judgments that never make the law reports are called unreported. These are my papers and op-eds that never made a journal or a newspaper.</p>
+      <p>Some were too long, some came a week too late, and a few said things an editor didn't want to print. I still think they are worth reading.</p>
+
+      <!-- To add a piece: put the PDF in the "unreported" folder, then copy one <li> block below into the list. -->
+      <ul class="entries" id="entries">
+        <!--
+        <li>
+          <a href="unreported/file-name.pdf"><h3>Title of the piece</h3></a>
+          <span class="meta">Op-ed · December 2026</span>
+          <p>One or two lines on what the piece argues.</p>
+        </li>
+        -->
+      </ul>
+
+      <div class="file" id="empty">
+        <span class="stamp">Filed soon</span>
+        <p style="margin:0">Nothing has been filed here yet. The first piece is on its way, along with its footnotes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="writing">
+  <div class="wrap sheet">
+    <div class="margin"><span class="hand">the ones that made it</span></div>
+    <div class="prose">
+      <h2>Published writing</h2>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <ul class="list">
+        <li><span class="yr">Oct 2026</span><span class="what">Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?<span class="where">LiveLaw</span></span></li>
+        <li><span class="yr">Nov 2023</span><span class="what">Reviewing anti-defection law, whip and inner party democracy (with Arun Kumar Rajora)<span class="where">International Journal of Research in Social Sciences, Vol. 13, Issue 11, pp. 123 to 140</span></span></li>
+        <li><span class="yr">Earlier</span><span class="what">Shorter articles on disqualification after criminal defamation, ethical hacking and phishing</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band unrep" id="talks">
+  <div class="wrap sheet">
+    <div class="margin"><span class="hand">out loud</span></div>
+    <div class="prose">
+      <h2>Talks and teaching</h2>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <ul class="list">
+        <li><span class="yr">Nov 2026</span><span class="what">Invited guest lecture on the Digital Personal Data Protection Act<span class="where">Metalegal Advocates (online)</span></span></li>
+        <li><span class="yr">Oct 2026</span><span class="what">Should Have Blocked the Crawler? Opt-out reasoning, generative AI and the inversion of consent in Indian privacy law<span class="where">8th Research Colloquium and Annual Research Scholars' Day, Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur</span></span></li>
+        <li><span class="yr">2024 to 2025</span><span class="what">Guest Faculty, Law Centre-II, Faculty of Law, University of Delhi<span class="where">Jurisprudence, Code of Civil Procedure, Limitation Act, Professional Ethics, Legal Drafting and Conveyance</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cv">
+  <div class="wrap sheet">
+    <div class="margin"><span class="hand">the formal bit</span></div>
+    <div class="prose">
+      <h2>CV</h2>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H148" stroke="#a88a4a" stroke-width="1.5"/><path d="M2 11 H90" stroke="#a88a4a" stroke-width="1"/></svg>
+      <div class="cv">
+        <div>
+          <h3>Education</h3>
+          <ul class="list">
+            <li><span class="yr">2022 to 23</span><span class="what">LL.M.<span class="where">Indian Law Institute, New Delhi</span></span></li>
+            <li><span class="yr">2019 to 22</span><span class="what">LL.B.<span class="where">Campus Law Centre, University of Delhi</span></span></li>
+            <li><span class="yr">2015 to 18</span><span class="what">B.A. (Hons) Political Science<span class="where">Amity University</span></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Experience</h3>
+          <ul class="list">
+            <li><span class="yr">2026</span><span class="what">Empanelled Advocate, Municipal Corporation of Delhi<span class="where">All District Courts of Delhi</span></span></li>
+            <li><span class="yr">2024 to 25</span><span class="what">Guest Faculty<span class="where">Law Centre-II, University of Delhi</span></span></li>
+            <li><span class="yr">2023 to 24</span><span class="what">Associate<span class="where">Chambers of Mr. Amit Chaddha, Sr. Advocate, Delhi High Court</span></span></li>
+            <li><span class="yr">2022 to 23</span><span class="what">Student Editor<span class="where">Journal of the Indian Law Institute</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:26px">UGC-NET qualified. Member of the Indian Law Institute and the Indian Society of International Law.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Say hello</h2>
+      <p class="hand" style="margin:10px 0 18px">comments on the unreported are welcome</p>
+      <p style="margin:0">ORCID: <a href="https://orcid.org/0009-0000-4387-2990">0009-0000-4387-2990</a></p>
+    </div>
+    <small>© Agraza, New Delhi</small>
+  </div>
+</footer>
+
+<script>
+{
+  const list = document.getElementById('entries');
+  const empty = document.getElementById('empty');
+  if (list && empty && list.querySelector('li')) empty.style.display = 'none';
+}
+</script>
+</body>
+</html>
