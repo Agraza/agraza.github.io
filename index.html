@@ -16,17 +16,10 @@ PICTURE: a drawn desk scene, open notebook, fountain pen, a stamped file marked 
 COLOUR and TYPE: warm white, black ink, oxblood accent, muted gold rules; Fraunces serif, Source Serif body, Caveat for sparing asides
 LAYOUT: letterhead-style hero with a line drawing, then ruled bands with a margin column
 */
-:root{color-scheme:light dark;
---bg:light-dark(#fdfcf9,#161515);
---paper:light-dark(#f6f3ec,#1e1d1c);
---ink:light-dark(#1b1b1b,#ece8e0);
---soft:light-dark(#5e5b56,#aaa59c);
---teal:var(--bg);
---teal-ink:var(--ink);
---mustard:light-dark(#a88a4a,#c9a961);
---rust:light-dark(#7a2430,#d9838d);
---line:light-dark(#ddd6c8,#34312d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#a88a4a;--rust:#7a2430;--line:#ddd6c8;--teal:var(--bg);--teal-ink:var(--ink)}
+@media (prefers-color-scheme:dark){:root{--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#c9a961;--rust:#d9838d;--line:#34312d}}
+:root[data-theme=light]{color-scheme:light;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#a88a4a;--rust:#7a2430;--line:#ddd6c8}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#c9a961;--rust:#d9838d;--line:#34312d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
