@@ -16,10 +16,10 @@ PICTURE: a drawn desk scene, open notebook, fountain pen, a stamped file marked 
 COLOUR and TYPE: warm white, black ink, oxblood accent, muted gold rules; Fraunces serif, Source Serif body, Caveat for sparing asides
 LAYOUT: letterhead-style hero with a line drawing, then ruled bands with a margin column
 */
-:root{color-scheme:light dark;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#a88a4a;--rust:#7a2430;--line:#ddd6c8;--teal:var(--bg);--teal-ink:var(--ink)}
-@media (prefers-color-scheme:dark){:root{--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#c9a961;--rust:#d9838d;--line:#34312d}}
-:root[data-theme=light]{color-scheme:light;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#a88a4a;--rust:#7a2430;--line:#ddd6c8}
-:root[data-theme=dark]{color-scheme:dark;--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#c9a961;--rust:#d9838d;--line:#34312d}
+:root{color-scheme:light dark;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#3f7a33;--rust:#b8365f;--line:#ddd6c8;--teal:var(--bg);--teal-ink:var(--ink)}
+@media (prefers-color-scheme:dark){:root{--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#86c172;--rust:#ec8aab;--line:#34312d}}
+:root[data-theme=light]{color-scheme:light;--bg:#fdfcf9;--paper:#f6f3ec;--ink:#1b1b1b;--soft:#5e5b56;--mustard:#3f7a33;--rust:#b8365f;--line:#ddd6c8}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161515;--paper:#1e1d1c;--ink:#ece8e0;--soft:#aaa59c;--mustard:#86c172;--rust:#ec8aab;--line:#34312d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
@@ -44,7 +44,7 @@ nav .links a:hover{color:var(--rust)}
 
 /* hero */
 .hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding-bottom:calc(clamp(40px,6vw,88px) + 14px)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 7 q9 -8 18 0 t18 0' fill='none' stroke='%23a88a4a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/36px 14px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 7 q9 -8 18 0 t18 0' fill='none' stroke='%234f8a3f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/36px 14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(44px,7vw,80px);font-weight:600;letter-spacing:-.01em}
 .hero h1 .dot{color:var(--rust)}
@@ -149,52 +149,62 @@ nav .links a{font-size:14px}}
       </div>
     </div>
 
-    <svg class="scene" viewBox="0 0 480 400" role="img" aria-label="Line drawing of a shelf of bound law reports, with a brief tied in red tape marked Unreported leaning beside them">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M30 300 H450"/><path d="M30 306 H450" stroke-width="1" opacity=".5"/>
-        <path d="M44 306 v22 M436 306 v22" stroke-width="1.5"/>
-          <rect x="70" y="104" width="44" height="196" rx="2"/>
-          <path d="M70 126 h44 M70 132 h44 M70 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="79" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="92" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">SCC</text>
-          <rect x="118" y="118" width="44" height="182" rx="2"/>
-          <path d="M118 140 h44 M118 146 h44 M118 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="127" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="140" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">AIR</text>
-          <rect x="166" y="104" width="44" height="196" rx="2"/>
-          <path d="M166 126 h44 M166 132 h44 M166 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="175" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="188" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">DLT</text>
-          <rect x="214" y="118" width="44" height="182" rx="2"/>
-          <path d="M214 140 h44 M214 146 h44 M214 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="223" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="236" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">SCR</text>
-          <rect x="262" y="104" width="44" height="196" rx="2"/>
-          <path d="M262 126 h44 M262 132 h44 M262 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="271" y="148" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="284" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">CrLJ</text>
-          <rect x="310" y="118" width="44" height="182" rx="2"/>
-          <path d="M310 140 h44 M310 146 h44 M310 270 h44" stroke-width="1" opacity=".6"/>
-          <rect x="319" y="162" width="26" height="34" rx="1" stroke="#a88a4a" stroke-width="1.3"/>
-          <text x="332" y="184" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="currentColor" stroke="none">ILR</text>
-        <g transform="rotate(14 400 300)">
-          <rect x="366" y="132" width="66" height="168" rx="2"/>
-          <path d="M372 132 v168" stroke-width="1" opacity=".5"/>
-          <path d="M366 168 h66 M366 174 h66" style="stroke:var(--rust)" stroke-width="2.4"/>
-          <path d="M399 171 q-16 -16 -22 -2 q8 10 22 2 q16 -16 22 -2 q-8 10 -22 2" style="stroke:var(--rust)" stroke-width="2"/>
-          <path d="M399 171 l-10 22 M399 171 l8 24" style="stroke:var(--rust)" stroke-width="2"/>
-          <rect x="370" y="212" width="58" height="26" rx="1" style="stroke:var(--rust)" stroke-width="1.4"/>
-        </g>
-        <g transform="rotate(14 400 300)"><text x="399" y="228.5" text-anchor="middle" font-family="Fraunces, serif" font-size="8" font-weight="600" textLength="48" lengthAdjust="spacingAndGlyphs" style="fill:var(--rust)" stroke="none">UNREPORTED</text></g>
-        <g stroke="#a88a4a" stroke-width="1.6">
-          <path d="M240 30 v44 M222 74 h36 M212 40 h56"/>
-          <path d="M212 40 l-10 20 h20 z M268 40 l-10 20 h20 z"/>
-          <circle cx="240" cy="28" r="3.5"/>
-        </g>
-        <text x="96" y="352" font-family="Caveat, cursive" font-size="20" style="fill:var(--rust)" stroke="none">reported, and one that wasn't</text>
-        <path d="M330 344 q22 -6 40 -26 m0 0 l-10 2 m10 -2 l-2 10" style="stroke:var(--rust)" stroke-width="1.6"/>
-      </g>
-    </svg>
+    <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Crayon drawing of an advocate in a black coat and white bands writing at her desk, with case files tied in pink tape, a glass of chai and a pair of scales"><defs>
+ <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="w"/>
+  <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.55" result="na"/>
+  <feComposite in="d" in2="na" operator="in"/>
+ </filter>
+ <clipPath id="disc"><circle cx="240" cy="240" r="226"/></clipPath>
+</defs>
+<g clip-path="url(#disc)">
+ <rect x="0" y="0" width="480" height="480" fill="#f6ecd8"/>
+ <g filter="url(#crayon)"><path d="M-20 0 L-308 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M-6 0 L-294 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M8 0 L-280 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M22 0 L-266 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M36 0 L-252 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M50 0 L-238 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M64 0 L-224 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M78 0 L-210 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M92 0 L-196 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M106 0 L-182 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M120 0 L-168 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M134 0 L-154 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M148 0 L-140 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M162 0 L-126 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M176 0 L-112 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M190 0 L-98 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M204 0 L-84 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M218 0 L-70 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M232 0 L-56 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M246 0 L-42 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M260 0 L-28 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M274 0 L-14 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M288 0 L0 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M302 0 L14 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M316 0 L28 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M330 0 L42 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M344 0 L56 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M358 0 L70 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M372 0 L84 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M386 0 L98 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M400 0 L112 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M414 0 L126 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M428 0 L140 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M442 0 L154 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M456 0 L168 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M470 0 L182 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M484 0 L196 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M498 0 L210 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M512 0 L224 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M526 0 L238 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M540 0 L252 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M554 0 L266 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M568 0 L280 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M582 0 L294 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M596 0 L308 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M610 0 L322 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M624 0 L336 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M638 0 L350 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M652 0 L364 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M666 0 L378 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M680 0 L392 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M694 0 L406 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M708 0 L420 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M722 0 L434 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M736 0 L448 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M750 0 L462 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M764 0 L476 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M778 0 L490 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M792 0 L504 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M806 0 L518 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M820 0 L532 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M834 0 L546 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M848 0 L560 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M862 0 L574 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M876 0 L588 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M890 0 L602 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M904 0 L616 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M918 0 L630 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M932 0 L644 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M946 0 L658 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M960 0 L672 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M974 0 L686 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/><path d="M988 0 L700 480" stroke="#e2cfa6" stroke-width="3" opacity="0.6"/></g>
+ <g filter="url(#crayon)">
+  <g stroke="#4f8a3f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M395 62 v64 M372 126 h46 M362 78 h66"/>
+   <path d="M362 78 l-14 30 h28 z M428 78 l-14 30 h28 z"/>
+  </g>
+  <g fill="#ec8aab"><path d="M80 80 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M130 40 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+  <path d="M150 420 Q150 300 250 274 Q350 300 350 420 Z" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="6"/>
+  <path d="M226 276 L250 318 L274 276 Z" fill="#fffdf7" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="236" y="290" width="12" height="40" rx="2" fill="#fffdf7" stroke="#1b1b1b" stroke-width="3"/>
+  <rect x="252" y="290" width="12" height="40" rx="2" fill="#fffdf7" stroke="#1b1b1b" stroke-width="3"/>
+  <path d="M168 220 Q158 96 250 94 Q342 96 332 220 L334 268 Q318 276 306 262 L196 262 Q184 276 166 268 Z" fill="#1b1b1b"/>
+  <circle cx="250" cy="196" r="80" fill="#f7d5c6" stroke="#1b1b1b" stroke-width="6"/>
+  <path d="M170 186 Q176 108 250 106 Q324 108 330 186 Q300 150 262 146 Q268 166 256 176 Q240 146 200 158 Q184 166 170 186 Z" fill="#1b1b1b"/>
+  <ellipse cx="220" cy="206" rx="21" ry="25" fill="#1b1b1b"/><ellipse cx="282" cy="206" rx="21" ry="25" fill="#1b1b1b"/>
+  <circle cx="228" cy="196" r="8" fill="#fff"/><circle cx="214" cy="216" r="3.5" fill="#fff"/>
+  <circle cx="290" cy="196" r="8" fill="#fff"/><circle cx="276" cy="216" r="3.5" fill="#fff"/>
+  <path d="M198 174 Q214 168 234 176 M266 176 Q286 168 302 174" stroke="#1b1b1b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="200" cy="238" rx="15" ry="9" fill="#ec8aab" opacity=".75"/><ellipse cx="300" cy="238" rx="15" ry="9" fill="#ec8aab" opacity=".75"/>
+  <path d="M240 246 Q251 254 262 246" stroke="#1b1b1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M0 372 Q240 356 480 372 L480 480 L0 480 Z" fill="#e7cf9f" stroke="#1b1b1b" stroke-width="6"/>
+  <g transform="rotate(-6 110 340)">
+   <rect x="46" y="318" width="132" height="22" rx="3" fill="#f0d590" stroke="#1b1b1b" stroke-width="4"/>
+   <rect x="52" y="296" width="124" height="22" rx="3" fill="#f6e2b0" stroke="#1b1b1b" stroke-width="4"/>
+   <rect x="44" y="274" width="130" height="22" rx="3" fill="#f0d590" stroke="#1b1b1b" stroke-width="4"/>
+   <path d="M108 272 V342" stroke="#ec8aab" stroke-width="7"/>
+   <path d="M108 274 q-22 -20 -26 -2 q10 10 26 2 q22 -20 26 -2 q-10 10 -26 2" fill="none" stroke="#ec8aab" stroke-width="5"/>
+  </g>
+  <g transform="rotate(8 250 410)">
+   <rect x="196" y="378" width="112" height="82" fill="#fffdf7" stroke="#1b1b1b" stroke-width="4"/>
+   <path d="M210 398 h80 M210 414 h72 M210 430 h80 M210 446 h50" stroke="#9fb3c8" stroke-width="3"/>
+  </g>
+  <path d="M286 400 l38 -46" stroke="#4f8a3f" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="286" cy="398" rx="20" ry="15" fill="#f7d5c6" stroke="#1b1b1b" stroke-width="4"/>
+  <path d="M352 346 L428 346 L418 452 L362 452 Z" fill="#b97a4a" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="390" cy="347" rx="38" ry="8" fill="#e7c9a2" stroke="#1b1b1b" stroke-width="4"/>
+  <path d="M364 380 L416 380 M367 410 L413 410" stroke="#fff" stroke-width="3" opacity=".5"/>
+  <g stroke="#1b1b1b" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7">
+   <path d="M378 330 q-10 -14 0 -28 t0 -26"/><path d="M402 326 q-10 -14 0 -28 t0 -22"/>
+  </g>
+ </g>
+</g>
+<circle cx="240" cy="240" r="226" fill="none" stroke="#1b1b1b" stroke-width="7" filter="url(#crayon)"/>
+</svg>
   </div>
 </header>
 
@@ -208,7 +218,7 @@ nav .links a{font-size:14px}}
     </div>
     <div class="prose">
       <h2>About</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#4f8a3f" stroke-width="2.5" stroke-linecap="round"/></svg>
       <p class="lede">I am an advocate enrolled since 2022, practising before the Supreme Court of India, the High Court of Delhi and the District Courts of Delhi.</p>
       <p>My practice covers civil, criminal, matrimonial, property and service matters, with a lot of partition suits, family settlements, domestic violence cases and criminal defence. I also appear before consumer commissions, the Debt Recovery Tribunal and the Central Administrative Tribunal.</p>
       <p>My research began with my LL.M. dissertation at the Indian Law Institute, on how smart devices quietly collect children's voices and habits. It has since grown into work on consent, generative AI and mental privacy under Indian law. I taught Jurisprudence, CPC, Limitation, Professional Ethics and Drafting as Guest Faculty at Law Centre-II, University of Delhi.</p>
@@ -225,11 +235,11 @@ nav .links a{font-size:14px}}
   <div class="wrap sheet">
     <div class="margin">
       <span class="hand">a second life for good drafts</span>
-      <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 l7 16 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z" fill="none" stroke="#a88a4a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 l7 16 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z" fill="none" stroke="#4f8a3f" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </div>
     <div class="prose">
       <h2>Unreported</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#4f8a3f" stroke-width="2.5" stroke-linecap="round"/></svg>
       <p class="lede">Judgments that never make the law reports are called unreported. These are my papers and op-eds that never made a journal or a newspaper.</p>
       <p>Some were too long, some came a week too late, and a few said things an editor didn't want to print. I still think they are worth reading.</p>
 
@@ -277,7 +287,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">the ones that made it</span></div>
     <div class="prose">
       <h2>Published writing</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#4f8a3f" stroke-width="2.5" stroke-linecap="round"/></svg>
       <ul class="list">
         <li><span class="yr">Oct 2026</span><span class="what">Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?<span class="where">LiveLaw</span></span></li>
         <li><span class="yr">Nov 2023</span><span class="what">Reviewing anti-defection law, whip and inner party democracy (with Arun Kumar Rajora)<span class="where">International Journal of Research in Social Sciences, Vol. 13, Issue 11, pp. 123 to 140</span></span></li>
@@ -294,7 +304,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">out loud</span></div>
     <div class="prose">
       <h2>Talks and teaching</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#4f8a3f" stroke-width="2.5" stroke-linecap="round"/></svg>
       <ul class="list">
         <li><span class="yr">Nov 2026</span><span class="what">Invited guest lecture on the Digital Personal Data Protection Act<span class="where">Metalegal Advocates (online)</span></span></li>
         <li><span class="yr">Oct 2026</span><span class="what">Should Have Blocked the Crawler? Opt-out reasoning, generative AI and the inversion of consent in Indian privacy law<span class="where">8th Research Colloquium and Annual Research Scholars' Day, Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur</span></span></li>
@@ -309,7 +319,7 @@ nav .links a{font-size:14px}}
     <div class="margin"><span class="hand">the formal bit</span></div>
     <div class="prose">
       <h2>CV</h2>
-      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#a88a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="squig" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#4f8a3f" stroke-width="2.5" stroke-linecap="round"/></svg>
       <div class="cv">
         <div>
           <h3>Education</h3>
