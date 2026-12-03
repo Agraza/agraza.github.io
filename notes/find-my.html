@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find my | Agraza</title>
+<meta name="description" content="An iPad left on the counsel's table, a week of searching, and a court master who wanted cold coffee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--bg:#09080d;--paper:#14121a;--ink:#ece9f1;--soft:#a19dad;--mustard:#9a86ff;--rust:#ff6fb1;--line:rgba(255,255,255,.1);--teal:var(--bg);--teal-ink:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--mustard);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 0;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:21px;line-height:1.25}
+.hand{font-family:Caveat,cursive;font-weight:500;color:var(--soft);font-size:21px;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-decoration:none;color:var(--teal-ink);margin-right:auto}
+.logo span{color:var(--rust)}
+nav .links{display:flex;gap:4px 16px;flex-wrap:wrap}
+nav .links a{color:var(--teal-ink);text-decoration:none;font-size:15px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav .links a:hover{color:var(--rust)}
+
+/* hero */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding-bottom:calc(clamp(40px,6vw,88px) + 14px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 7 q9 -8 18 0 t18 0' fill='none' stroke='%234f8a3f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/36px 14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:600;letter-spacing:-.01em}
+.hero h1 .dot{color:var(--rust)}
+.hero .role{font-size:19px;margin:18px 0 8px;max-width:34em;opacity:.92}
+.hero .hand{font-size:23px;margin:10px 0 26px;transform:rotate(-1deg);display:inline-block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:3px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid var(--rust)}
+.btn.fill{background:var(--rust);color:var(--bg)}
+.btn.fill:hover{opacity:.9;color:var(--bg)}
+.btn.ghost{color:var(--rust)}
+.btn.ghost:hover{background:var(--paper);color:var(--rust)}
+.scene{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){
+.scene .steam{animation:float 4s ease-in-out infinite}
+.scene .star{animation:twinkle 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.scene .star.b{animation-delay:1.2s}.scene .star.c{animation-delay:2.1s}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes twinkle{50%{transform:scale(.6) rotate(20deg);opacity:.5}}}
+
+/* margin layout */
+.sheet{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.margin{padding-top:6px}
+.margin .hand{transform:rotate(-3deg);display:block}
+.margin svg{display:block;margin-top:10px}
+.lede{font-size:20px;max-width:38em}
+.prose p{max-width:40em}
+.squig{display:block;width:150px;height:14px;margin:12px 0 26px}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px;position:relative}
+.card p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.card .tape{display:none}
+.card{border-top:3px solid var(--rust)}
+
+/* unreported */
+.unrep{background:var(--paper);border-block:1px solid var(--line)}
+.file{border:1px solid var(--line);border-radius:4px;padding:clamp(22px,4vw,40px);margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.stamp{font-family:Fraunces,serif;font-weight:600;letter-spacing:.04em;color:var(--rust);border:2px double var(--rust);border-radius:3px;padding:6px 14px;transform:rotate(-5deg);font-size:20px;opacity:.85;white-space:nowrap}
+.entries{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.entries li{border-bottom:1px solid var(--line);padding-bottom:14px}
+.entries .meta{font-size:14px;color:var(--soft)}
+
+/* lists */
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:20px}
+.list li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:18px;align-items:baseline}
+.list .yr{font-family:Fraunces,serif;font-weight:600;color:var(--rust);font-size:17px;white-space:nowrap}
+.list .what{font-size:17px}
+.list .where{color:var(--soft);font-size:15.5px;display:block}
+
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);margin-top:26px}
+.cv h3{margin-bottom:6px}
+.cv .list{gap:14px;margin-top:14px}
+
+/* footer */
+footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+footer a{color:var(--ink)}
+footer small{opacity:.7;font-size:14px}
+
+@media (max-width:760px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.scene{max-width:440px;margin:0 auto}
+.sheet{grid-template-columns:minmax(0,1fr)}
+.margin{display:flex;align-items:center;gap:14px}
+.margin svg{margin:0}
+footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+.list li{grid-template-columns:minmax(0,1fr);gap:2px}
+.file{grid-template-columns:minmax(0,1fr)}
+.stamp{justify-self:start}
+nav .links a{font-size:14px}}
+
+.article{max-width:720px;margin:0 auto}
+.article .back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--soft);text-decoration:none}
+.article .back:hover{color:var(--rust)}
+.article .kicker{font-size:14px;color:var(--soft);margin:18px 0 10px}
+.article h1{font-size:clamp(32px,5vw,46px);font-weight:500;line-height:1.1}
+.article .sub{font-size:20px;font-style:italic;color:var(--soft);margin:14px 0 0}
+.article .note{margin:22px 0 0;padding:14px 18px;background:var(--paper);border-left:3px solid var(--rust);font-size:15.5px;color:var(--soft)}
+.article .body{font-size:18px;line-height:1.7;margin-top:8px}
+.article .body p{margin:0 0 1.1em}
+.article .body p>strong:only-child{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:23px;line-height:1.25;margin-top:1.6em;color:var(--ink)}
+.article .body a{overflow-wrap:anywhere}
+.article .end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+body{background:radial-gradient(70vw 45vw at 90% -12%,rgba(154,134,255,.16),transparent 70%),radial-gradient(60vw 40vw at -10% 30%,rgba(255,111,177,.08),transparent 70%),var(--bg);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{background:rgba(9,8,13,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.logo{font-weight:400}
+nav .links a{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--soft)}
+.squig{display:none}
+.article h1{font-weight:300;letter-spacing:-.015em;margin-bottom:6px}
+.article .kicker,.article .back{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.article .note{border-left:2px solid var(--rust);border-radius:0 12px 12px 0}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Agraza<span>.</span></a>
+    <div class="links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#unreported">Unreported</a>
+      <a href="../index.html#in-chambers">In chambers</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#talks">Talks</a>
+      <a href="../index.html#cv">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="band">
+  <article class="article">
+    <a class="back" href="../index.html#in-chambers">Back to In chambers</a>
+    <p class="kicker">Story · December 2026 · In chambers</p>
+    <h1>Find my</h1>
+    <div class="body">
+<p>Aditi carried a paper file to every hearing because she did not trust technology. She carried her iPad as well, because she did not entirely trust paper either. Between the two of them she felt safe.</p>
+<p>On a Tuesday in the Delhi High Court she argued a regular bail application for eleven minutes. The court wanted the trial court record before going further, so the matter was adjourned. She marked her attendance, thanked the court, picked up the file, and walked out with her colleague Gauri, talking about where to get lunch.</p>
+<p>The iPad stayed on the counsel's table.</p>
+<p>Aditi thought Gauri had it. Gauri thought Aditi had it. Neither of them checked, because each of them was sure the other was the responsible one.</p>
+<p>The next morning Aditi needed a judgment she had saved on the iPad and could not find the iPad. This did not worry her. Things went missing in her room all the time and came back in a few days, usually under a pile of judgments.</p>
+<p>On the second day she took her room apart. She found a pen she had lost in 2024, two hundred rupees in an old blazer, and a vakalatnama for a client who had since settled and emigrated. No iPad.</p>
+<p>On the third day she searched the car. Under the passenger seat she found a cause list, a hair clip, and a dried-up orange that was well on its way to becoming a fossil. No iPad.</p>
+<p>On the fourth day she went through the chamber and the office. She looked in drawers she had never opened and in a steel cupboard that held, as far as she could tell, only other people's files. Gauri helped, guiltily. Their office boy helped, cheerfully, while eating her biscuits.</p>
+<p>"Did you leave it in court?" Gauri asked.</p>
+<p>"I don't leave things in court."</p>
+<p>"You left a whole client in court once."</p>
+<p>"He wandered off. That's different."</p>
+<p>A week later she gave in and went to the lost and found at the Bar office. A woman there opened a register so old its pages had gone soft like cloth. She read every entry since the previous Tuesday, slowly, moving her finger down the lines. Umbrellas, mostly. One spectacles case. One gown with a name tag. One mobile charger, which had been claimed by four different people, and the woman looked as though she still had feelings about that.</p>
+<p>"No iPad," she said.</p>
+<p>Aditi went to the courtroom where she had argued. The court staff had not seen it. She found the public prosecutor from her matter in the corridor and asked him. He thought about it carefully and then told her he had not even seen her that day, which was untrue and also a little hurtful.</p>
+<p>As she was leaving, the Reader said, as an afterthought, "You know Sir has been transferred? New judge here now."</p>
+<p>"Okay," Aditi said. She did not see what that had to do with her iPad, and she went home.</p>
+<p>The lead came from a lawyers' WhatsApp group of about nine hundred members. The group existed mainly for good morning messages, forwarded judgments, cause list PDFs and arguments about parking. In the middle of all that, someone posted: "Found an iPad in court premises. Owner contact Adv. Ashutosh," followed by a number.</p>
+<p>Aditi called him at once. He sounded tired.</p>
+<p>"Come tomorrow," he said. "Gate No. 5. Please come."</p>
+<p>He was waiting with the iPad already out of its sleeve, holding it the way you'd hold a crying baby that wasn't yours.</p>
+<p>"Here," he said. "Yours. Take it."</p>
+<p>Aditi looked at it. It was a much newer model than hers. Thinner. The colour was wrong. It had a pencil clipped to the side, and she did not own a pencil.</p>
+<p>"This isn't mine," she said.</p>
+<p>"It's an iPad, you lost an iPad."</p>
+<p>"I lost a different iPad."</p>
+<p>"Madam." He lowered his voice. "Ten people have called me about this. Ten. Every one of them comes, looks at it, says 'not mine' and leaves. One man wanted to know if it was charged before he decided. I have my own matters. Just take it. You report it, you deposit it, whatever you want. I want my hands off it."</p>
+<p>She could see the temptation. It was a nice iPad. No one would ever know. Ashutosh himself was practically begging her.</p>
+<p>"Deposit it with the Bar office," she said. "They have a register. It's very thorough. They'll read it to you."</p>
+<p>He looked at her as though she had refused a free kidney, and walked off with it.</p>
+<p>That evening she opened Find My on her phone for the fiftieth time. The iPad had died long ago, so it showed only a last known location, the same small grey dot it had shown all week. She zoomed in as far as the map would go. The dot sat right on top of the courtroom where she had argued her bail matter.</p>
+<p>The next morning she went back there. "Please check once more," she said to the staff. "I'm certain it was here."</p>
+<p>They checked under the tables, behind the dais, inside a cupboard. Then one of them, the one who had been there longest, said, "When Sir was transferred, some staff went with him. Ask in that court. Maybe someone there knows."</p>
+<p>It was a long shot. She took it anyway.</p>
+<p>The new court was on a different floor and was running a long list. Aditi sat at the back for two hours, through a property dispute, a service matter, and an argument about whether a delay of 1,128 days could be condoned. Counsel argued it could, at length, with feeling.</p>
+<p>At lunch the court rose. Aditi went straight to the court master before he could vanish.</p>
+<p>She told him everything. Tuesday, the bail matter, Gauri, the room, the car, the orange, the register, the prosecutor, Ashutosh and the wrong iPad, the grey dot on the map. He listened without saying a word. He took his glasses off halfway through, which she hoped was sympathy.</p>
+<p>When she finished, he smiled slowly.</p>
+<p>"First tell me, madam," he said. "What kind of party are you giving?"</p>
+<p>And she knew. He had it. He had probably had it since the day she lost it. He had been waiting for its owner to come and find it the proper way, by suffering.</p>
+<p>"Sir, whatever you want," she said. "Anything you like. Cold coffee? You want cold coffee, you'll get cold coffee."</p>
+<p>He considered this as though he had a menu in front of him.</p>
+<p>"Cold coffee," he agreed. "With ice cream."</p>
+<p>"With ice cream."</p>
+<p>He unlocked the bottom drawer of his desk. Under a stack of old cause lists and a box of staples lay her iPad, in its scratched blue cover with the corner she had chewed during her LL.M. exams. Three weeks. Dead as a stone, completely fine.</p>
+<p>"Sir, why didn't you deposit it at the Bar office?"</p>
+<p>He looked at her with real pity.</p>
+<p>"Then you would have gone to the Bar office," he said, "and they would have given it to you, and nobody would have bought me a cold coffee."</p>
+<p>She bought him the cold coffee that afternoon, with ice cream. She bought one for herself too, and drank it on the steps outside his court with the iPad on her lap, charging off a power bank borrowed from a stranger.</p>
+<p>That night she stuck a label on the back of the cover. It said: If found, return to Aditi, Advocate. Cold coffee guaranteed.</p>
+    </div>
+    <p class="end">Comments welcome at <a href="mailto:aagraza@gmail.com">aagraza@gmail.com</a>.</p>
+  </article>
+</main>
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <p style="margin:0 0 6px">Email: <a href="mailto:aagraza@gmail.com">aagraza@gmail.com</a></p>
+      <p style="margin:0">ORCID: <a href="https://orcid.org/0009-0000-4387-2990">0009-0000-4387-2990</a></p>
+    </div>
+    <small>© Agraza, New Delhi</small>
+  </div>
+</footer>
+</body>
+</html>
